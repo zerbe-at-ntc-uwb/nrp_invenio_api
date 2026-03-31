@@ -1,0 +1,23 @@
+{
+  "title": "DunDunDun",
+  "name": "Floyd",
+  "float": 2.3333,
+  "object": {
+    "first": "name",
+    "second": 1,
+    "third": "name"
+  },
+  "dynamic_object": {
+    "field" : {
+      "value": 1,
+      "uncertainty": 200
+    },
+    "array": [1, 2, 3],
+    "nested_field": {
+      "another_nest":
+      {
+        "finally": "Ding-dong"
+      }
+    }
+  }
+}
