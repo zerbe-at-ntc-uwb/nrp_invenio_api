@@ -5,7 +5,7 @@ from typing import Any
 import requests
 import requests
 
-from js_merging import merge_js_objects
+from .js_merging import merge_js_objects
 
 
 class InvenioAPI:

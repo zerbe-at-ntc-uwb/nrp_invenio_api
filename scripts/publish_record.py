@@ -1,8 +1,8 @@
 import json
 import sys
 
-from ..src.invenio_api import InvenioAPI
-from .create_new_record import pretty_print_response_content
+from src.invenio_api import InvenioAPI
+from create_new_record import pretty_print_response_content
 
 
 def main(record_type: str, id: str):

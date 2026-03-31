@@ -1,7 +1,7 @@
 import json
 import sys
 
-from ..src.invenio_api import InvenioAPI
+from src.invenio_api import InvenioAPI
 
 def pretty_print_POST(req):
     """
