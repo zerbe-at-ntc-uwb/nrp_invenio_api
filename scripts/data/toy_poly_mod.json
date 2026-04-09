@@ -1,0 +1,9 @@
+{
+  "metadata": {
+    "polymorphic": {
+      "polymorphic_type": "type_1",
+      "name": "Muenster",
+      "is_cheese": true
+    }
+  }
+} 
