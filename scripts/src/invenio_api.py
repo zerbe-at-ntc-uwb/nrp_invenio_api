@@ -100,7 +100,7 @@ class InvenioAPI:
         if len(modification) == 0:
             raise Exception("Content modification is empty.")
         orig_content = json.loads(self.get_draft(record_type, id).content)
-        content = merge_dicts(orig_content, modification)
+        content = merge_js_objects(orig_content, modification)
         headers: dict = {"Accept": "application/json"}
         url = self.encode_url([record_type, id, "draft"])
         return (requests.put(url,
