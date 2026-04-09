@@ -165,7 +165,7 @@ class InvenioAPI:
         if len(query_obj) > 0:
           return (requests.get(url,
                                headers=headers,
-                               json=query_obj,
+                               params=query_obj,
                                verify=self.__is_secure
                                ))
         else:

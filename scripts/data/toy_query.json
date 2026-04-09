@@ -1,5 +1,3 @@
 {
-  "query": {
-    "q": "metadata.name:Floyd"
-  }
+  "q": "metadata.title:DunDunDun"
 }
