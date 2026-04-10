@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "dynamic_object": {
+      "nested" : {
+        "name": "value", 
+        "list": [1, 2, 3]
+      },
+      "value": 1
+    }
+  }
+}

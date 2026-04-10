@@ -109,7 +109,7 @@ class InvenioAPI:
                              verify=self.__is_secure
                              ))
         
-    def get_draft(self, record_type: str, id: str):
+    def get_record(self, record_type: str, id: str, is_draft: bool=True):
         """
         Hadles retrieval of a specific record using the REST API.
         Args:
@@ -118,13 +118,24 @@ class InvenioAPI:
             id
                 A unique string that identifies the specific record you want to
                 retrieve.
+            is_draft
+                Specifies whether the record is a draft or published record.
         """
         headers: dict = {"Accept": "application/json"}
-        url = self.encode_url([record_type, id, "draft"])
+        url_path = [record_type, id]
+        if is_draft:
+            url_path.append("draft")
+        url = self.encode_url(url_path)
         return (requests.get(url,
                              headers=headers,
                              verify=self.__is_secure
                              ))
+
+    def get_draft(self, record_type: str, id: str):
+        return self.get_record(record_type, id, is_draft=True)
+
+    def get_published(self, record_type: str, id: str):
+        return self.get_record(record_type, id, is_draft=False)
 
     def publish(self, record_type: str, id: str):
         """
@@ -146,12 +157,9 @@ class InvenioAPI:
                              verify=self.__is_secure
                              ))
 
-    def search_records(self, record_type: str, query_obj: dict = {}):
+    def _records(self, record_type: str, query_obj: dict = {}):
         """
         Interface for searching records of a given type.
-
-        CURRENTLY NOT WORKING.  I think this is because only published records
-        are searched, and we can't publish anything.
 
         Args:
             record_type
